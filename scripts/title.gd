@@ -35,6 +35,9 @@ func _on_player_identified(player_alias: TaloPlayerAlias) -> void:
 	var health := Talo.current_player.get_prop("time","70")
 	var adds := Talo.current_player.get_prop("adds","0")
 	var last_level := Talo.current_player.get_prop("last_level","0")
+	var volume := Talo.current_player.get_prop("volume","10")
+	var music := Talo.current_player.get_prop("music","true")
+	var music_track := Talo.current_player.get_prop("music_track","normal")
 	Manager.namey = player_alias.identifier
 	Manager.coins = int(coins)
 	Manager.level = int(level)
@@ -44,6 +47,10 @@ func _on_player_identified(player_alias: TaloPlayerAlias) -> void:
 	Manager.realcoins = int(coins)
 	Manager.adds = int(adds)
 	Manager.last_level = int(last_level)
+	Manager.volume = int(volume)
+	Manager.on = music == "true"
+	Manager.music_track = music_track
+	Manager._change_music(music_track)
 	play.disabled = false
 	logout.disabled = false
 func _on_button_pressed() -> void:
@@ -56,7 +63,7 @@ func _on_play_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/main.tscn")
 func _on_play_2_pressed() -> void:
 	Talo.players.clear_identity()
-	Manager.reset_player_data()
+	await Manager.reset_player_data()
 	get_tree().change_scene_to_file("res://scenes/title.tscn")
 	pro.hide()
 	noob.show()

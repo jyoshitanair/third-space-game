@@ -31,11 +31,11 @@ func _on_end_body_entered(body: Node2D) -> void:
 		if Manager.level_coins != 0 : 
 			return 
 		if Manager.level >= end:
+			await Manager.win()
 			get_tree().change_scene_to_file("res://scenes/win.tscn")
-			Manager.won()
 		else:
 			Manager.level += 1
-			Manager._level_change()
+			await Manager._level_change()
 			var new_path = "res://scenes/level%d.tscn"%Manager.level
 			var new_level = load(new_path)
 			var new_node = new_level.instantiate()

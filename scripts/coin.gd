@@ -15,4 +15,8 @@ func collect() -> void:
 	Manager.coins += 1
 	collision.set_deferred("disabled", true)
 	Manager.level_coins = max(0, Manager.level_coins -1)
+	save.call_deferred()
 	queue_free()
+
+func save() -> void:
+	await Manager.save_player_data()

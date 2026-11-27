@@ -23,8 +23,8 @@ func _ready() -> void:
 	timer.start()
 	level_sprites = [lev_1,lev_2,lev_3]
 	texture_progress_bar.min_value = 0
-	texture_progress_bar.max_value = 70
-	texture_progress_bar.value = Manager.health
+	texture_progress_bar.max_value = timer.wait_time
+	texture_progress_bar.value = timer.wait_time
 	label.text = Manager.namey
 	update_ui()
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -59,11 +59,15 @@ func _on_texture_button_toggled(toggled_on: bool) -> void:
 
 func _on_button_pressed() -> void:
 	Talo.players.clear_identity()
-	Manager.reset_player_data()
+	await Manager.reset_player_data()
 	get_tree().change_scene_to_file("res://scenes/title.tscn")
 
 func _on_check_button_toggled(toggled_on: bool) -> void:
 	Manager.on = toggled_on
+	save_settings.call_deferred()
+
+func save_settings() -> void:
+	await Manager.save_player_data()
 func _on_shiop_pressed() -> void:
 	shop.show()
 	shop.reset()
@@ -72,9 +76,10 @@ func _on_shiop_pressed() -> void:
 func _on_option_button_item_selected(index: int) -> void:
 	var song = music_array[index]
 	Manager._change_music(song)
+	save_settings.call_deferred()
 
 
 func _on_timer_timeout() -> void:
 	print("end")
-	Manager.lost()
-	get_tree().change_scene_to_file("res://scenes/loose.tscn")
+	await Manager.lost()
+	get_tree().change_scene_to_file("res://scenes/level5.tscn")

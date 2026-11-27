@@ -39,7 +39,7 @@ offset_bottom = 353.0
 theme_override_colors/font_color = Color(0.2765983, 0.060885176, 0.33113587, 1)
 theme_override_fonts/font = ExtResource("2_jfeem")
 theme_override_font_sizes/font_size = 167
-text = "you loose!"
+text = "you lose!"
 horizontal_alignment = 1
 vertical_alignment = 1
 

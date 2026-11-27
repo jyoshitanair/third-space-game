@@ -45,7 +45,7 @@ func _on_pet_pressed() -> void:
 	passer.show()
 	Manager.coins -= 5
 	Manager.realcoins -= 5 
-	Manager._pet_got()
+	await Manager._pet_got()
 #pet
 func _on_yeah_toggled(toggled_on: bool) -> void:
 	Manager._pet_equiped(toggled_on) 
