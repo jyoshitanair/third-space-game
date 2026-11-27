@@ -10,6 +10,7 @@ extends CanvasLayer
 @onready var option: OptionButton = $Control/settings/OptionButton
 @onready var timer: Timer = $Control/Timer
 @onready var label_2: Label = $Control/Label2
+@onready var shop: Node2D = $Control/shop
 var no_img  = preload("res://assets/images/closed-chest.PNG")
 var yes_img = preload("res://assets/images/open-chest.PNG")
 var levels = [false, false, false, false, false]
@@ -18,10 +19,12 @@ var level_sprites
 @onready var coins: Label = $Control/coins
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	timer.wait_time = Manager.health
+	timer.start()
 	level_sprites = [lev_1,lev_2,lev_3]
 	texture_progress_bar.min_value = 0
-	texture_progress_bar.max_value = 100
-	texture_progress_bar.value = 100
+	texture_progress_bar.max_value = 70
+	texture_progress_bar.value = Manager.health
 	label.text = Manager.namey
 	update_ui()
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -31,6 +34,7 @@ func _process(delta: float) -> void:
 	texture_progress_bar.value = timer.time_left
 	if Manager.health <= 0:
 		print("player died")
+	update_ui()
 func update_ui() -> void: 
 	var count = Manager.level - 1 #up to level-1
 	for i in range(0,count):
@@ -43,20 +47,30 @@ func update_ui() -> void:
 			level_sprites[i].texture = no_img
 func _on_texture_button_toggled(toggled_on: bool) -> void:
 	settings.visible = toggled_on
+	get_tree().get_first_node_in_group("player").can_move = !toggled_on
+	get_tree().get_first_node_in_group("timer").paused = toggled_on
 	option.visible = toggled_on
 	Manager.paused = toggled_on 
 	print("clicky")
 	button.disabled = !toggled_on
 
 func _on_button_pressed() -> void:
-	print("log out")
-	get_tree().quit()
+	Talo.players.clear_identity()
+	Manager.reset_player_data()
+	get_tree().change_scene_to_file("res://scenes/title.tscn")
 
 func _on_check_button_toggled(toggled_on: bool) -> void:
 	Manager.on = toggled_on
 func _on_shiop_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/shop.tscn")
+	shop.show()
+	shop.reset()
+	timer.paused = true
 
 func _on_option_button_item_selected(index: int) -> void:
 	var song = music_array[index]
 	Manager._change_music(song)
+
+
+func _on_timer_timeout() -> void:
+	print("end")
+	get_tree().change_scene_to_file("res://scenes/loose.tscn")

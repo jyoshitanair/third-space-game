@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dnu3pjk7j8g5g" path="res://scripts/ui.gd" id="1_nt7q6"]
 [ext_resource type="Texture2D" uid="uid://c826et8jrte40" path="res://assets/images/closed-chest.PNG" id="2_x4jx1"]
+[ext_resource type="PackedScene" uid="uid://bt2jgiqpb2np6" path="res://scenes/shop.tscn" id="3_yev5y"]
 
 [node name="canvas" type="CanvasLayer" unique_id=793607722 groups=["ui"]]
 script = ExtResource("1_nt7q6")
@@ -20,7 +21,7 @@ offset_top = 19.0
 offset_right = 214.0
 offset_bottom = 59.0
 mouse_filter = 1
-max_value = 300.0
+max_value = 70.0
 show_percentage = false
 
 [node name="TextureButton" type="Button" parent="Control" unique_id=1761638977]
@@ -42,6 +43,7 @@ text = "0 coins total
 0 coins left"
 
 [node name="settings" type="Panel" parent="Control" unique_id=1281773584]
+visible = false
 layout_mode = 0
 offset_left = 346.0
 offset_top = 146.0
@@ -70,7 +72,7 @@ offset_left = 324.0
 offset_top = 395.0
 offset_right = 437.0
 offset_bottom = 447.0
-text = "quit game"
+text = "log out"
 
 [node name="shiop" type="Button" parent="Control/settings" unique_id=1312605331]
 layout_mode = 0
@@ -131,10 +133,9 @@ offset_right = 169.0
 offset_bottom = 99.0
 text = "NAME"
 
-[node name="Timer" type="Timer" parent="Control" unique_id=727480809]
-wait_time = 300.0
+[node name="Timer" type="Timer" parent="Control" unique_id=727480809 groups=["timer"]]
+wait_time = 70.0
 one_shot = true
-autostart = true
 
 [node name="Label2" type="Label" parent="Control" unique_id=2004303544]
 layout_mode = 0
@@ -146,9 +147,13 @@ text = "sec left"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="shop" parent="Control" unique_id=1855685579 instance=ExtResource("3_yev5y")]
+visible = false
+
 [connection signal="pressed" from="Control/TextureButton" to="." method="_on_texture_button_pressed"]
 [connection signal="toggled" from="Control/TextureButton" to="." method="_on_texture_button_toggled"]
 [connection signal="pressed" from="Control/settings/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Control/settings/shiop" to="." method="_on_shiop_pressed"]
 [connection signal="toggled" from="Control/settings/CheckButton" to="." method="_on_check_button_toggled"]
 [connection signal="item_selected" from="Control/settings/OptionButton" to="." method="_on_option_button_item_selected"]
+[connection signal="timeout" from="Control/Timer" to="." method="_on_timer_timeout"]

@@ -2,15 +2,11 @@ extends Node
 ##STUFF TO PUSH TO TALO!
 var level = 1
 var health = 100
-var coins: int = 6000
-var cloth1 = false
-var cloth2 = false
+var coins: int = 0
 var pet = false
 var level_coins = 0
-##NEED TO DO THIS NEXT WEEK!!!
-var c1_enabled = false
-var c2_enabled = false
 var pet_enabled = false
+var realcoins = 0
 ##OTHER STUFF
 var first = true
 var paused = false
@@ -51,19 +47,28 @@ func _change_music(track) -> void:
 		music.stream = tracks[track]
 	else:
 		print("where my track at")
-func _coin_change() -> void: 
-	coins += 1
-	Talo.current_player.set_prop("coins", str(coins))
 func _level_change() -> void: 
-	if level != 6:
-		level += 1
+	Talo.current_player.set_prop("time", str(get_tree().get_first_node_in_group("timer").time_left))
+	Talo.current_player.set_prop("coins", str(coins))
+	realcoins = coins
 	Talo.current_player.set_prop("level", str(level))
-func _cloth1_got() -> void: 
-	cloth1 = true
-	Talo.current_player.set_prop("cloth1", "true")
-func _cloth2_got() -> void: 
-	cloth2 = true
-	Talo.current_player.set_prop("cloth2", "true")
 func _pet_got() -> void: 
 	pet = true
 	Talo.current_player.set_prop("pet", "true")
+func _pet_equiped() -> void: 
+	Talo.current_player.set_prop("pet_equiped", "true")
+func reset_player_data() -> void: 
+	##STUFF TO PUSH TO TALO!
+	level = 1
+	health = 100
+	coins = 0
+	pet = false
+	level_coins = 0
+	pet_enabled = false
+	first = true
+	paused = false
+	volume = 10
+	on = true
+	namey = ""
+	realcoins = 0
+	

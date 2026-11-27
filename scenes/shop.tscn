@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://bt2jgiqpb2np6"]
 
 [ext_resource type="Script" uid="uid://dhas4mk2xxhtp" path="res://scripts/shop.gd" id="1_lx5au"]
+[ext_resource type="FontFile" uid="uid://chf13ekokoj3h" path="res://assets/fonts/BubbleBats-YqlJq.otf" id="2_1l46r"]
 [ext_resource type="Texture2D" uid="uid://i62mv7qpvna6" path="res://assets/images/bear.png" id="2_xfvoa"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ryv3l"]
-bg_color = Color(0.93549204, 0.8957196, 0.99450606, 0.6431373)
+bg_color = Color(0.20573613, 0.023259956, 0.33598247, 1)
 
 [node name="shop" type="Node2D" unique_id=1855685579]
 script = ExtResource("1_lx5au")
@@ -17,17 +18,18 @@ offset_bottom = 696.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_ryv3l")
 
 [node name="Label" type="Label" parent="." unique_id=484777417]
-offset_left = -2.0
-offset_top = 9.0
-offset_right = 1155.0
-offset_bottom = 146.0
+offset_left = 3.0
+offset_top = 56.0
+offset_right = 1160.0
+offset_bottom = 193.0
+theme_override_fonts/font = ExtResource("2_1l46r")
 theme_override_font_sizes/font_size = 100
 text = "pet shop"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="pet" type="Node2D" parent="." unique_id=242005312]
-position = Vector2(428, 144)
+position = Vector2(448, 163)
 metadata/_edit_group_ = true
 
 [node name="pet" type="TextureButton" parent="pet" unique_id=1352405314]
@@ -57,19 +59,19 @@ text = "equip?"
 
 [node name="fail" type="Label" parent="Node2D" unique_id=1028423783]
 visible = false
-offset_left = 139.0
-offset_top = 289.0
-offset_right = 270.0
-offset_bottom = 338.0
+offset_left = 509.0
+offset_top = 253.0
+offset_right = 640.0
+offset_bottom = 302.0
 text = "insufficent funds
 "
 
 [node name="pass" type="Label" parent="Node2D" unique_id=2102846578]
 visible = false
-offset_left = 144.0
-offset_top = 361.0
-offset_right = 275.0
-offset_bottom = 410.0
+offset_left = 528.0
+offset_top = 248.0
+offset_right = 659.0
+offset_bottom = 297.0
 text = "It worked!"
 
 [node name="Label" type="Label" parent="Node2D" unique_id=2025156734]
@@ -81,11 +83,20 @@ text = "Coins: 0 "
 
 [node name="alr" type="Label" parent="Node2D" unique_id=970553766]
 visible = false
-offset_left = 141.0
-offset_top = 432.0
-offset_right = 273.0
-offset_bottom = 455.0
+offset_left = 519.0
+offset_top = 256.0
+offset_right = 651.0
+offset_bottom = 279.0
 text = "you alr have this "
+
+[node name="coinglitch" type="Label" parent="Node2D" unique_id=238320542]
+visible = false
+offset_left = 179.0
+offset_top = 242.0
+offset_right = 1075.0
+offset_bottom = 369.0
+text = "you have enough coins, but please move on to the next level to save them then come back and buy this!
+"
 
 [node name="Button" type="Button" parent="." unique_id=730875549]
 offset_left = 506.0

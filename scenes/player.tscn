@@ -283,4 +283,5 @@ position = Vector2(-80.66667, 45.333336)
 position = Vector2(80.66667, 44)
 
 [node name="Pet" parent="." unique_id=705019337 instance=ExtResource("5_qlg0r")]
+visible = false
 position = Vector2(-80.66667, 45.333336)

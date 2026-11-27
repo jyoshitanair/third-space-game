@@ -5,11 +5,11 @@
 [ext_resource type="Script" uid="uid://crn76dhx00pov" path="res://scripts/level.gd" id="2_if4l3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d6fun"]
-size = Vector2(74, 77)
+size = Vector2(137, 136)
 
 [node name="Level2" type="Node2D" unique_id=1110251530]
 script = ExtResource("2_if4l3")
-coins = 8
+coins = 7
 
 [node name="tile2" parent="." unique_id=953831481 instance=ExtResource("2_2k3dv")]
 position = Vector2(-2981, -27)
@@ -37,10 +37,6 @@ position = Vector2(-4640.999, 1690.9998)
 [node name="Coin7" parent="coins" unique_id=1476336917 instance=ExtResource("2_4038r")]
 position = Vector2(-3890.9998, 1509)
 
-[node name="Coin8" parent="coins" unique_id=1713219256 instance=ExtResource("2_4038r")]
-position = Vector2(-4090.0007, -1099.0001)
-scale = Vector2(0.040000003, 0.040000003)
-
 [node name="spawn" type="Marker2D" parent="." unique_id=1026753158]
 position = Vector2(-4343, -693)
 
@@ -48,7 +44,7 @@ position = Vector2(-4343, -693)
 position = Vector2(1925, 401)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="end" unique_id=937593398]
-position = Vector2(-2542, 264.5)
+position = Vector2(-2539.5, 260)
 shape = SubResource("RectangleShape2D_d6fun")
 
 [connection signal="body_entered" from="end" to="." method="_on_end_body_entered"]

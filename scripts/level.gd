@@ -31,15 +31,12 @@ func _on_end_body_entered(body: Node2D) -> void:
 		if Manager.level_coins != 0 : 
 			return 
 		if Manager.level >= end:
-			call_deferred("free")
+			get_tree().change_scene_to_file("res://scenes/win.tscn")
 		else:
 			Manager.level += 1
+			Manager._level_change()
 			var new_path = "res://scenes/level%d.tscn"%Manager.level
 			var new_level = load(new_path)
 			var new_node = new_level.instantiate()
 			get_tree().get_first_node_in_group("player").queue_free()
 			call_deferred("_change_level", new_node)
-func free() -> void: 
-	queue_free()
-	player.queue_free()
-	get_tree().change_scene_to_file()

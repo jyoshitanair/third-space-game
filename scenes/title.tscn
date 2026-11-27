@@ -61,10 +61,10 @@ text = "Register"
 visible = false
 
 [node name="play" type="Button" parent="Control/pro" unique_id=131079346]
-offset_left = 499.0
-offset_top = 563.0
-offset_right = 687.0
-offset_bottom = 652.0
+offset_left = 320.0
+offset_top = 577.0
+offset_right = 508.0
+offset_bottom = 666.0
 theme_override_fonts/font = ExtResource("2_wosw1")
 theme_override_font_sizes/font_size = 50
 text = "PLAY"
@@ -80,6 +80,15 @@ text = "trying to remember your name..."
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="logout" type="Button" parent="Control/pro" unique_id=1521935445]
+offset_left = 674.0
+offset_top = 577.0
+offset_right = 862.0
+offset_bottom = 666.0
+theme_override_fonts/font = ExtResource("2_wosw1")
+theme_override_font_sizes/font_size = 50
+text = "log out"
+
 [node name="Label" type="Label" parent="." unique_id=2056019191]
 offset_left = 457.0
 offset_top = 350.0
@@ -90,4 +99,6 @@ theme_override_font_sizes/font_size = 70
 text = "thinking..."
 
 [connection signal="pressed" from="Control/noob/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Control/noob/Button2" to="." method="_on_button_2_pressed"]
 [connection signal="pressed" from="Control/pro/play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Control/pro/logout" to="." method="_on_play_2_pressed"]

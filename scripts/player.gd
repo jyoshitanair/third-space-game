@@ -5,11 +5,14 @@ var diry
 const SPEED = 1000.0
 const JUMP_VELOCITY = -400.0
 var state = "normal"
+var can_move = true
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var pet: Node2D = $Pet
 
 
 func _physics_process(delta: float) -> void:
+	if !can_move: 
+		return
 	if Manager.pet_enabled: 
 		pet.show()
 	else:
