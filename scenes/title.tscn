@@ -2,9 +2,16 @@
 
 [ext_resource type="Script" uid="uid://1ddp2sfjob5" path="res://scripts/title.gd" id="1_4ignj"]
 [ext_resource type="FontFile" uid="uid://chf13ekokoj3h" path="res://assets/fonts/BubbleBats-YqlJq.otf" id="2_wosw1"]
+[ext_resource type="PackedScene" uid="uid://cv0824cbagsff" path="res://scenes/intro.tscn" id="3_p6dhs"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cqrfi"]
 bg_color = Color(0.93549204, 0.8957196, 0.99450606, 0.6431373)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p6dhs"]
+bg_color = Color(0.75010383, 0.561223, 0.90261406, 0.56078434)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rid7q"]
+bg_color = Color(0.15555191, 0.0593331, 0.225178, 0.56078434)
 
 [node name="Title" type="Node2D" unique_id=1386385968]
 script = ExtResource("1_4ignj")
@@ -98,7 +105,34 @@ theme_override_fonts/font = ExtResource("2_wosw1")
 theme_override_font_sizes/font_size = 70
 text = "thinking..."
 
+[node name="intro" parent="." unique_id=166997242 instance=ExtResource("3_p6dhs")]
+visible = false
+
+[node name="play2" type="Button" parent="intro" unique_id=2056887171]
+z_index = 100
+layout_mode = 0
+offset_left = 546.0
+offset_top = 535.0
+offset_right = 763.0
+offset_bottom = 601.0
+theme_override_fonts/font = ExtResource("2_wosw1")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_p6dhs")
+text = "return"
+
+[node name="play" type="Button" parent="." unique_id=786747349]
+offset_left = 11.0
+offset_top = 17.0
+offset_right = 150.0
+offset_bottom = 83.0
+theme_override_fonts/font = ExtResource("2_wosw1")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_rid7q")
+text = "intro "
+
 [connection signal="pressed" from="Control/noob/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Control/noob/Button2" to="." method="_on_button_2_pressed"]
 [connection signal="pressed" from="Control/pro/play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="Control/pro/logout" to="." method="_on_play_2_pressed"]
+[connection signal="pressed" from="intro/play2" to="." method="_on_play_2_pressed_return"]
+[connection signal="pressed" from="play" to="." method="_on_intro_pressed"]

@@ -7,6 +7,8 @@ var pet = false
 var level_coins = 0
 var pet_enabled = false
 var realcoins = 0
+var adds = 0
+var last_level = 0 
 ##OTHER STUFF
 var first = true
 var paused = false
@@ -55,8 +57,10 @@ func _level_change() -> void:
 func _pet_got() -> void: 
 	pet = true
 	Talo.current_player.set_prop("pet", "true")
-func _pet_equiped() -> void: 
-	Talo.current_player.set_prop("pet_equiped", "true")
+	Talo.current_player.set_prop("coins", str(coins))
+func _pet_equiped(toggled) -> void: 
+	Talo.current_player.set_prop("pet_equiped", str(toggled))
+	Manager.pet_enabled = toggled
 func reset_player_data() -> void: 
 	##STUFF TO PUSH TO TALO!
 	level = 1
@@ -71,4 +75,20 @@ func reset_player_data() -> void:
 	on = true
 	namey = ""
 	realcoins = 0
-	
+func win() -> void: 
+	Manager.level = 4 
+	_level_change()
+func lost() -> void:
+	last_level = Manager.level
+	Talo.current_player.set_prop("last_level", str(last_level))
+	Manager.level = 5
+	_level_change()
+func restart_game() -> void:
+	print("hey")
+	adds += 20
+	Manager.level = last_level
+	Manager.health = 20
+	Manager.level_coins = 0
+	Manager.paused = false
+	Talo.current_player.set_prop("adds", str(adds))
+	get_tree().change_scene_to_file("res://scenes/main.tscn")

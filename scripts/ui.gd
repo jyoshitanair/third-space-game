@@ -36,6 +36,9 @@ func _process(delta: float) -> void:
 		print("player died")
 	update_ui()
 func update_ui() -> void: 
+	if Manager.level >3:
+		self.hide()
+		return
 	var count = Manager.level - 1 #up to level-1
 	for i in range(0,count):
 		levels[i] = true
@@ -73,4 +76,5 @@ func _on_option_button_item_selected(index: int) -> void:
 
 func _on_timer_timeout() -> void:
 	print("end")
+	Manager.lost()
 	get_tree().change_scene_to_file("res://scenes/loose.tscn")

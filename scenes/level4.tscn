@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://b5qxwyatoiaaa"]
+
+[ext_resource type="Script" uid="uid://bga50dkmx8fj4" path="res://scripts/win.gd" id="1_nsmo0"]
+[ext_resource type="FontFile" uid="uid://chf13ekokoj3h" path="res://assets/fonts/BubbleBats-YqlJq.otf" id="2_8y2od"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hgi8f"]
+bg_color = Color(0.93549204, 0.8957196, 0.99450606, 0.6431373)
+
+[node name="win" type="Node2D" unique_id=1636340666]
+script = ExtResource("1_nsmo0")
+
+[node name="Panel" type="Panel" parent="." unique_id=1834672249]
+offset_left = 7.0
+offset_top = 7.0
+offset_right = 1191.0
+offset_bottom = 696.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hgi8f")
+
+[node name="Label" type="Label" parent="." unique_id=536628740]
+offset_left = 10.0
+offset_top = 202.0
+offset_right = 1167.0
+offset_bottom = 407.0
+theme_override_colors/font_color = Color(0.2765983, 0.060885176, 0.33113587, 1)
+theme_override_fonts/font = ExtResource("2_8y2od")
+theme_override_font_sizes/font_size = 167
+text = "you win!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="." unique_id=1166665055]
+offset_left = 16.0
+offset_top = 401.0
+offset_right = 1173.0
+offset_bottom = 606.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_8y2od")
+theme_override_font_sizes/font_size = 50
+text = "nice!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="." unique_id=1527003283]
+offset_left = 11.0
+offset_top = 492.0
+offset_right = 1168.0
+offset_bottom = 697.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_8y2od")
+theme_override_font_sizes/font_size = 50
+text = "nice!"
+horizontal_alignment = 1
+vertical_alignment = 1

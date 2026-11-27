@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://bkrv38gu1lk0w"]
+
+[ext_resource type="Script" uid="uid://dt5bmb811wmsi" path="res://scripts/lose.gd" id="1_ms1t0"]
+[ext_resource type="FontFile" uid="uid://chf13ekokoj3h" path="res://assets/fonts/BubbleBats-YqlJq.otf" id="2_jfeem"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hgi8f"]
+bg_color = Color(0.93549204, 0.8957196, 0.99450606, 0.6431373)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jil2c"]
+bg_color = Color(0.15555191, 0.0593331, 0.225178, 0.56078434)
+
+[node name="lose" type="Node2D" unique_id=1635367206]
+script = ExtResource("1_ms1t0")
+
+[node name="Panel" type="Panel" parent="." unique_id=1436495592]
+offset_left = 7.0
+offset_top = 7.0
+offset_right = 1191.0
+offset_bottom = 696.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hgi8f")
+
+[node name="Label2" type="Label" parent="." unique_id=1554905060]
+offset_left = -5.0
+offset_top = 250.0
+offset_right = 1152.0
+offset_bottom = 455.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_jfeem")
+theme_override_font_sizes/font_size = 50
+text = "welp"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="." unique_id=2067942358]
+offset_left = 5.0
+offset_top = 148.0
+offset_right = 1162.0
+offset_bottom = 353.0
+theme_override_colors/font_color = Color(0.2765983, 0.060885176, 0.33113587, 1)
+theme_override_fonts/font = ExtResource("2_jfeem")
+theme_override_font_sizes/font_size = 167
+text = "you loose!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="play" type="Button" parent="." unique_id=1657737484]
+offset_left = 416.0
+offset_top = 492.0
+offset_right = 737.0
+offset_bottom = 558.0
+theme_override_fonts/font = ExtResource("2_jfeem")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_jil2c")
+text = "add more time?"
+
+[connection signal="pressed" from="play" to="." method="_on_play_pressed"]

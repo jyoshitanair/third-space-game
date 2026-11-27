@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://cv0824cbagsff"]
+
+[ext_resource type="FontFile" uid="uid://chf13ekokoj3h" path="res://assets/fonts/BubbleBats-YqlJq.otf" id="1_ayt76"]
+[ext_resource type="Texture2D" uid="uid://cjpckpoxe1afc" path="res://assets/images/spritesheets/IMG_5034.PNG" id="2_7a8ye"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0a7ni"]
+bg_color = Color(0.20573613, 0.023259956, 0.33598247, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y72e6"]
+atlas = ExtResource("2_7a8ye")
+region = Rect2(0, 0, 281, 465)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cqrfi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y72e6")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="intro" type="Control" unique_id=1036406842]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="Panel" type="Panel" parent="." unique_id=205992197]
+layout_mode = 0
+offset_left = -423.0
+offset_top = -294.0
+offset_right = 1517.0
+offset_bottom = 851.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_0a7ni")
+
+[node name="Label" type="Label" parent="." unique_id=120220927]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 56.0
+offset_right = 1160.0
+offset_bottom = 193.0
+theme_override_fonts/font = ExtResource("1_ayt76")
+theme_override_font_sizes/font_size = 100
+text = "intro :D"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="." unique_id=2119790772]
+layout_mode = 0
+offset_left = 116.0
+offset_top = 298.0
+offset_right = 1273.0
+offset_bottom = 460.0
+theme_override_fonts/font = ExtResource("1_ayt76")
+theme_override_font_sizes/font_size = 25
+text = "1) get all the coins in the level to move on . move on by entering  the CLOSED door
+2) data is only saved to your account every LEVEL you complete
+3) there is a shop to buy a cute pet
+4) try and make it through all 3 levels before 60 seconds pass
+5) you win by getting all the coins!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=402597963]
+position = Vector2(166.00002, 385)
+scale = Vector2(1.1868328, 1.1623656)
+sprite_frames = SubResource("SpriteFrames_cqrfi")

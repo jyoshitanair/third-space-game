@@ -45,7 +45,7 @@ offset_left = 102.0
 offset_top = 175.0
 offset_right = 186.0
 offset_bottom = 202.0
-text = "Pet! - 10"
+text = "Pet! - 5"
 
 [node name="yeah" type="CheckButton" parent="pet" unique_id=1586664513]
 visible = false

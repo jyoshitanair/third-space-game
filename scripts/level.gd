@@ -32,6 +32,7 @@ func _on_end_body_entered(body: Node2D) -> void:
 			return 
 		if Manager.level >= end:
 			get_tree().change_scene_to_file("res://scenes/win.tscn")
+			Manager.won()
 		else:
 			Manager.level += 1
 			Manager._level_change()

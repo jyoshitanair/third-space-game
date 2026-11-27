@@ -5,6 +5,8 @@ extends Node2D
 @onready var i_tink: Label = $Label
 @onready var play: Button = $Control/pro/play
 @onready var logout: Button = $Control/pro/logout
+@onready var intro: Control = $intro
+@onready var play_intro: Button = $play
 
 func _ready() -> void:
 	Talo.players.identified.connect(_on_player_identified)
@@ -31,6 +33,8 @@ func _on_player_identified(player_alias: TaloPlayerAlias) -> void:
 	var pet := Talo.current_player.get_prop("pet", "false")
 	var pet_equiped := Talo.current_player.get_prop("pet_equiped", "false")
 	var health := Talo.current_player.get_prop("time","70")
+	var adds := Talo.current_player.get_prop("adds","0")
+	var last_level := Talo.current_player.get_prop("last_level","0")
 	Manager.namey = player_alias.identifier
 	Manager.coins = int(coins)
 	Manager.level = int(level)
@@ -38,6 +42,8 @@ func _on_player_identified(player_alias: TaloPlayerAlias) -> void:
 	Manager.pet = pet == "true"
 	Manager.health = int(health)
 	Manager.realcoins = int(coins)
+	Manager.adds = int(adds)
+	Manager.last_level = int(last_level)
 	play.disabled = false
 	logout.disabled = false
 func _on_button_pressed() -> void:
@@ -54,3 +60,11 @@ func _on_play_2_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/title.tscn")
 	pro.hide()
 	noob.show()
+
+func _on_intro_pressed() -> void:
+	intro.show()
+	play_intro.hide()
+
+func _on_play_2_pressed_return() -> void:
+	intro.hide()
+	play_intro.show()

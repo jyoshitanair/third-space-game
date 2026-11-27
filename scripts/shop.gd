@@ -11,6 +11,7 @@ extends Node2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	yeah1.set_pressed_no_signal(Manager.pet_enabled)
 	yeah1.disabled = true
 	yeah1.hide()
 	coinglitch.hide()
@@ -22,6 +23,7 @@ func _process(delta: float) -> void:
 	if Manager.pet: 
 		yeah1.show()
 		yeah1.disabled = false
+		yeah1.set_pressed_no_signal(Manager.pet_enabled)
 	coins.text = str(Manager.coins)
 
 func _on_button_pressed() -> void:
@@ -30,21 +32,23 @@ func _on_button_pressed() -> void:
 	reset()
 
 func _on_pet_pressed() -> void:
-	#cost 10
-	if Manager.coins >= 10 && !Manager.pet && Manager.realcoins <10:
+	#cost 5
+	if Manager.pet: 
+		alr.show()
+		return
+	if Manager.realcoins <5:
 		coinglitch.show()
-	if Manager.realcoins >=10 && !Manager.pet:
-		passer.show()
-		Manager.coins -= 10
-		Manager.realcoins -= 10 
-		Manager._pet_got()
-	else:
-		if Manager.pet:
-			alr.show()
+		return
+	if Manager.coins <5:
 		fail.show()
+		return
+	passer.show()
+	Manager.coins -= 5
+	Manager.realcoins -= 5 
+	Manager._pet_got()
 #pet
 func _on_yeah_toggled(toggled_on: bool) -> void:
-	Manager.pet_enabled = toggled_on
+	Manager._pet_equiped(toggled_on) 
 func reset() -> void: 
 	yeah1.disabled = true
 	yeah1.hide()
