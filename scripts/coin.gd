@@ -15,4 +15,7 @@ func collect() -> void:
 	collision.set_deferred("disabled", true)
 	Manager._coin_change()
 	print("coin picked up!")
+	print(Manager.level_coins - 1)
+	Manager.level_coins = max(0, Manager.level_coins -1)
+	get_tree().get_first_node_in_group("ui").update_ui()
 	queue_free()

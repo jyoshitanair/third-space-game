@@ -1,5 +1,5 @@
 extends CanvasLayer
-@onready var texture_button: TextureButton = $Control/TextureButton
+@onready var texture_button: TextureButton = $Control/Button
 @onready var texture_progress_bar: ProgressBar = $Control/TextureProgressBar
 @onready var settings: Panel = $Control/settings
 @onready var button: Button = $Control/settings/Button
@@ -7,9 +7,9 @@ extends CanvasLayer
 @onready var lev_1: Sprite2D = $Control/settings/lev_1
 @onready var lev_2: Sprite2D = $Control/settings/lev_2
 @onready var lev_3: Sprite2D = $Control/settings/lev_3
-@onready var lev_4: Sprite2D = $Control/settings/lev_4
-@onready var lev_5: Sprite2D = $Control/settings/lev_5
 @onready var option: OptionButton = $Control/settings/OptionButton
+@onready var timer: Timer = $Control/Timer
+@onready var label_2: Label = $Control/Label2
 var no_img  = preload("res://assets/images/closed-chest.PNG")
 var yes_img = preload("res://assets/images/open-chest.PNG")
 var levels = [false, false, false, false, false]
@@ -18,7 +18,7 @@ var level_sprites
 @onready var coins: Label = $Control/coins
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	level_sprites = [lev_1,lev_2,lev_3,lev_4,lev_5]
+	level_sprites = [lev_1,lev_2,lev_3]
 	texture_progress_bar.min_value = 0
 	texture_progress_bar.max_value = 100
 	texture_progress_bar.value = 100
@@ -26,8 +26,9 @@ func _ready() -> void:
 	update_ui()
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	coins.text = "%d coins total \n %d coins this level"%[Manager.coins, Manager.level_coins]
-	texture_progress_bar.value = Manager.health
+	label_2.text = "%d sec left"%int(timer.time_left)
+	coins.text = "%d coins total \n %d coins left in level %d"%[Manager.coins, Manager.level_coins, Manager.level]
+	texture_progress_bar.value = timer.time_left
 	if Manager.health <= 0:
 		print("player died")
 func update_ui() -> void: 
@@ -38,10 +39,8 @@ func update_ui() -> void:
 		print(count)
 		if level == true: 
 			level_sprites[i].texture = yes_img
-			print("NO")
 		else:
 			level_sprites[i].texture = no_img
-			print("Yes")
 func _on_texture_button_toggled(toggled_on: bool) -> void:
 	settings.visible = toggled_on
 	option.visible = toggled_on
@@ -51,6 +50,7 @@ func _on_texture_button_toggled(toggled_on: bool) -> void:
 
 func _on_button_pressed() -> void:
 	print("log out")
+	get_tree().quit()
 
 func _on_check_button_toggled(toggled_on: bool) -> void:
 	Manager.on = toggled_on

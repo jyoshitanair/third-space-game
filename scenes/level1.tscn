@@ -9,11 +9,10 @@ size = Vector2(113, 113)
 
 [node name="Level_1" type="Node2D" unique_id=883058062 groups=["level1"]]
 script = ExtResource("1_w7c3h")
+coins = 4
 
 [node name="Tiles" parent="." unique_id=955182349 instance=ExtResource("2_w8frs")]
 position = Vector2(49, 143)
-
-[node name="enemies" type="Node2D" parent="." unique_id=1199411064]
 
 [node name="coins" type="Node2D" parent="." unique_id=433724031]
 
@@ -22,6 +21,12 @@ position = Vector2(-561, 542)
 
 [node name="Coin2" parent="coins" unique_id=3406040 instance=ExtResource("3_m7ahb")]
 position = Vector2(456, 362)
+
+[node name="Coin3" parent="coins" unique_id=327884008 instance=ExtResource("3_m7ahb")]
+position = Vector2(1428.9999, 175.00003)
+
+[node name="Coin4" parent="coins" unique_id=167451174 instance=ExtResource("3_m7ahb")]
+position = Vector2(-236.00012, 1657)
 
 [node name="spawn" type="Marker2D" parent="." unique_id=166996118]
 position = Vector2(100, 200)

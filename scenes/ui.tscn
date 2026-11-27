@@ -3,10 +3,7 @@
 [ext_resource type="Script" uid="uid://dnu3pjk7j8g5g" path="res://scripts/ui.gd" id="1_nt7q6"]
 [ext_resource type="Texture2D" uid="uid://c826et8jrte40" path="res://assets/images/closed-chest.PNG" id="2_x4jx1"]
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_yev5y"]
-load_path = "res://.godot/imported/button_blue_down.png-6b6bc385221bdec2a345f99afce2099e.ctex"
-
-[node name="canvas" type="CanvasLayer" unique_id=793607722]
+[node name="canvas" type="CanvasLayer" unique_id=793607722 groups=["ui"]]
 script = ExtResource("1_nt7q6")
 
 [node name="Control" type="Control" parent="." unique_id=1321089996]
@@ -23,20 +20,17 @@ offset_top = 19.0
 offset_right = 214.0
 offset_bottom = 59.0
 mouse_filter = 1
+max_value = 300.0
+show_percentage = false
 
-[node name="TextureButton" type="TextureButton" parent="Control" unique_id=1667476874]
+[node name="TextureButton" type="Button" parent="Control" unique_id=1761638977]
 layout_mode = 0
-offset_left = 1049.0
-offset_top = -1.0
-offset_right = 1066.0
-offset_bottom = 15.0
-scale = Vector2(6, 6)
+offset_left = 1067.0
+offset_top = 14.0
+offset_right = 1136.0
+offset_bottom = 45.0
 toggle_mode = true
-texture_normal = SubResource("CompressedTexture2D_yev5y")
-texture_pressed = SubResource("CompressedTexture2D_yev5y")
-texture_hover = SubResource("CompressedTexture2D_yev5y")
-texture_disabled = SubResource("CompressedTexture2D_yev5y")
-texture_focused = SubResource("CompressedTexture2D_yev5y")
+text = "settings"
 
 [node name="coins" type="Label" parent="Control" unique_id=237141237]
 layout_mode = 0
@@ -45,10 +39,9 @@ offset_top = 15.0
 offset_right = 354.0
 offset_bottom = 64.0
 text = "0 coins total
-0 coins this level"
+0 coins left"
 
 [node name="settings" type="Panel" parent="Control" unique_id=1281773584]
-visible = false
 layout_mode = 0
 offset_left = 346.0
 offset_top = 146.0
@@ -69,7 +62,7 @@ offset_left = 31.0
 offset_top = 36.0
 offset_right = 110.0
 offset_bottom = 66.0
-text = "settings "
+text = "settings (click settings again to leave) "
 
 [node name="Button" type="Button" parent="Control/settings" unique_id=770745064]
 layout_mode = 0
@@ -77,7 +70,7 @@ offset_left = 324.0
 offset_top = 395.0
 offset_right = 437.0
 offset_bottom = 447.0
-text = "log out"
+text = "quit game"
 
 [node name="shiop" type="Button" parent="Control/settings" unique_id=1312605331]
 layout_mode = 0
@@ -111,16 +104,6 @@ position = Vector2(224.28125, 325.5625)
 scale = Vector2(0.14843749, 0.14491421)
 texture = ExtResource("2_x4jx1")
 
-[node name="lev_4" type="Sprite2D" parent="Control/settings" unique_id=1979175526]
-position = Vector2(293.28125, 326.5625)
-scale = Vector2(0.14843749, 0.14491421)
-texture = ExtResource("2_x4jx1")
-
-[node name="lev_5" type="Sprite2D" parent="Control/settings" unique_id=788777469]
-position = Vector2(367.28125, 325.5625)
-scale = Vector2(0.14843749, 0.14491421)
-texture = ExtResource("2_x4jx1")
-
 [node name="OptionButton" type="OptionButton" parent="Control/settings" unique_id=1230424555]
 layout_mode = 0
 offset_left = 204.0
@@ -147,6 +130,21 @@ offset_top = 76.0
 offset_right = 169.0
 offset_bottom = 99.0
 text = "NAME"
+
+[node name="Timer" type="Timer" parent="Control" unique_id=727480809]
+wait_time = 300.0
+one_shot = true
+autostart = true
+
+[node name="Label2" type="Label" parent="Control" unique_id=2004303544]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 19.0
+offset_right = 210.0
+offset_bottom = 57.0
+text = "sec left"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="pressed" from="Control/TextureButton" to="." method="_on_texture_button_pressed"]
 [connection signal="toggled" from="Control/TextureButton" to="." method="_on_texture_button_toggled"]

@@ -1,6 +1,6 @@
 extends Node
 ##STUFF TO PUSH TO TALO!
-var level = 1 
+var level = 1
 var health = 100
 var coins: int = 6000
 var cloth1 = false

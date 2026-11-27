@@ -1,28 +1,54 @@
 [gd_scene format=3 uid="uid://ctjyr4o2gp3g"]
 
-[ext_resource type="PackedScene" uid="uid://b026ky0nyq225" path="res://scenes/tile1.tscn" id="1_d6fun"]
+[ext_resource type="PackedScene" uid="uid://j2n2ppweld5w" path="res://scenes/tile_2.tscn" id="2_2k3dv"]
+[ext_resource type="PackedScene" uid="uid://b5tpdp12354k4" path="res://scenes/coin.tscn" id="2_4038r"]
 [ext_resource type="Script" uid="uid://crn76dhx00pov" path="res://scripts/level.gd" id="2_if4l3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d6fun"]
-size = Vector2(194, 62)
+size = Vector2(74, 77)
 
 [node name="Level2" type="Node2D" unique_id=1110251530]
 script = ExtResource("2_if4l3")
+coins = 8
 
-[node name="enemies" type="Node2D" parent="." unique_id=503445073]
+[node name="tile2" parent="." unique_id=953831481 instance=ExtResource("2_2k3dv")]
+position = Vector2(-2981, -27)
 
 [node name="coins" type="Node2D" parent="." unique_id=998389325]
 
+[node name="Coin" parent="coins" unique_id=1479169648 instance=ExtResource("2_4038r")]
+position = Vector2(-1845.9998, -232.99998)
+
+[node name="Coin2" parent="coins" unique_id=898375412 instance=ExtResource("2_4038r")]
+position = Vector2(-864.99976, 654.99994)
+
+[node name="Coin3" parent="coins" unique_id=252374107 instance=ExtResource("2_4038r")]
+position = Vector2(-2413.9998, 727)
+
+[node name="Coin4" parent="coins" unique_id=1704983455 instance=ExtResource("2_4038r")]
+position = Vector2(-634.9999, 1246)
+
+[node name="Coin5" parent="coins" unique_id=1512670734 instance=ExtResource("2_4038r")]
+position = Vector2(-4391.9995, 795.99994)
+
+[node name="Coin6" parent="coins" unique_id=1894990270 instance=ExtResource("2_4038r")]
+position = Vector2(-4640.999, 1690.9998)
+
+[node name="Coin7" parent="coins" unique_id=1476336917 instance=ExtResource("2_4038r")]
+position = Vector2(-3890.9998, 1509)
+
+[node name="Coin8" parent="coins" unique_id=1713219256 instance=ExtResource("2_4038r")]
+position = Vector2(-4090.0007, -1099.0001)
+scale = Vector2(0.040000003, 0.040000003)
+
 [node name="spawn" type="Marker2D" parent="." unique_id=1026753158]
-position = Vector2(601, 355)
+position = Vector2(-4343, -693)
 
 [node name="end" type="Area2D" parent="." unique_id=506540094]
 position = Vector2(1925, 401)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="end" unique_id=937593398]
-position = Vector2(18, -18)
+position = Vector2(-2542, 264.5)
 shape = SubResource("RectangleShape2D_d6fun")
-
-[node name="Tiles" parent="." unique_id=955182349 instance=ExtResource("1_d6fun")]
 
 [connection signal="body_entered" from="end" to="." method="_on_end_body_entered"]

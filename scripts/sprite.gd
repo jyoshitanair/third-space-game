@@ -19,6 +19,8 @@ func _ready() -> void:
 	print(right)
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if not is_instance_valid(player): 
+		return
 	if player.dirx == 1: 
 		target = left.global_position
 	if player.dirx == -1: 

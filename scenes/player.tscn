@@ -250,7 +250,7 @@ animations = [{
 }]
 
 [node name="Player" type="CharacterBody2D" unique_id=1314964327 groups=["player"]]
-scale = Vector2(1.5, 1.5)
+scale = Vector2(3, 3)
 script = ExtResource("1_g2els")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1165749105]
@@ -266,6 +266,7 @@ autoplay = "normal"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=31007353]
 offset = Vector2(0, 10)
+zoom = Vector2(0.3, 0.3)
 position_smoothing_enabled = true
 rotation_smoothing_enabled = true
 
