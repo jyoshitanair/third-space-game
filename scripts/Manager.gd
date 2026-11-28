@@ -60,7 +60,7 @@ func save_player_data(time_left: Variant = null) -> void:
 		if timer:
 			time_left = timer.time_left
 	Talo.current_player.set_prop("time", str(int(max(0.0, float(time_left if time_left != null else health)))), false)
-	Talo.current_player.set_prop("coins", str(coins), false)
+	Talo.current_player.set_prop("coins", str(realcoins), false)
 	Talo.current_player.set_prop("level", str(level), false)
 	Talo.current_player.set_prop("pet", str(pet).to_lower(), false)
 	Talo.current_player.set_prop("pet_equiped", str(pet_enabled).to_lower(), false)
@@ -116,9 +116,11 @@ func lost() -> void:
 func restart_game() -> void:
 	print("hey")
 	adds += 20
-	Manager.level = last_level if last_level >= 1 else 1
-	Manager.health = 20
-	Manager.level_coins = 0
-	Manager.paused = false
+	level = last_level if last_level >= 1 else 1
+	health = 20
+	level_coins = 0
+	paused = false
 	await save_player_data(20)
 	get_tree().change_scene_to_file("res://scenes/main.tscn")
+	var level = 1
+	coins = realcoins

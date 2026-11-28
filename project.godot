@@ -19,7 +19,6 @@ config/icon="res://icon.svg"
 
 Manager="*uid://d3dj4ti7b06x0"
 Secrets="*uid://cpkop7jn11ty3"
-SilentWolf="*uid://cqs5mjrk4ckmn"
 Talo="*uid://bpmdn8oc34pg7"
 
 [display]
@@ -29,7 +28,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg", "res://addons/silent_wolf/plugin.cfg", "res://addons/talo/plugin.cfg")
+enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg", "res://addons/talo/plugin.cfg")
 
 [input]
 

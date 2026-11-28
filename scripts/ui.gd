@@ -16,9 +16,10 @@ var yes_img = preload("res://assets/images/open-chest.PNG")
 var levels = [false, false, false, false, false]
 var music_array = ["normal","water","underwater","loop","vocaloid"]
 var level_sprites
+var player
 @onready var coins: Label = $Control/coins
 # Called when the node enters the scene tree for the first time.
-func _ready() -> void:
+func _ready() -> void: 
 	timer.wait_time = Manager.health
 	timer.start()
 	level_sprites = [lev_1,lev_2,lev_3]
@@ -82,4 +83,8 @@ func _on_option_button_item_selected(index: int) -> void:
 func _on_timer_timeout() -> void:
 	print("end")
 	await Manager.lost()
+	player = get_tree().get_first_node_in_group("player")
+	if player: 
+		player.can_move = false
+		player.queue_free()
 	get_tree().change_scene_to_file("res://scenes/level5.tscn")

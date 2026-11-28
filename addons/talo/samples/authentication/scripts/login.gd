@@ -10,7 +10,7 @@ signal go_to_register
 
 func _on_submit_pressed() -> void:
 	validation_label.text = ""
-
+	
 	if not username.text:
 		validation_label.text = "Username is required"
 		return
