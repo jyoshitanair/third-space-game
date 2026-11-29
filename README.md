@@ -1,7 +1,6 @@
 # Dungeons
 Dungeons is a game made for Hack Club's Third Space by Jyoshita and justmischief! 
-Its a godot game where you can fight monsters, collect coins, and spend them in a shop!
-Right now its a work in progress! Check in later to see it completed!
+Its a godot game where you have to collect coins and reach the end of 3 levels in a set time!
 ---
 
 ### Contents
@@ -44,7 +43,7 @@ Right now its a work in progress! Check in later to see it completed!
 * by: **jyoshitanair and justmishchief** (github)
 
 
-* project name: **Dungeon (tb determined?)** 
+* project name: **Dungeon** 
 
 
 * made with: **Godot + GdScript + and a bit of VS code!**
@@ -55,18 +54,14 @@ Right now its a work in progress! Check in later to see it completed!
 
 #### Quick Overview
 ---
-Dungeon is a work in progress game where you are able to play multiple levels as you search for rouge coins and the big jackpot in every level. 
-Use your coins to get pets, new outfits, and more! there is also a player login!
-Fight off enemies and try to make it to the end of each level - try not to let your health reach 0!
+Dungeon is a game where you collect coins while trying to beat 3 levels in a set time frame. There is also a shop with one pet and player login with talo!
 
 ## HOW TO PLAY
 * Create an account using our Talo Backend!
 * Move using the Arrow Keys 
 * You can not move past walls
-* Reach the treasure chest at the end of the level to move on!
-* There will be enemies to avoid soon! 
-* There will be a shop to buy pets and outfits soon!
-* More levels to be added soon!
+* Reach the door at the end of the level to move on!
+* There is a shop and a settings menu!
 
 ## FEATURES
 ---
@@ -74,32 +69,18 @@ Fight off enemies and try to make it to the end of each level - try not to let y
 1) Wowza this is a lot easier than using silentwolf! It stores username + password + certain states/variables + can even remeber your last session! Example scenes were even provided - in the future i'd love to change this though!
 ---
 * **Pause Menu**
-1) You can see the settings and everything will pause! This is a work in progress!
----
-* **Enemies **
-1) work in progress
-
+1) You can see the settings and everything will pause!
 ---
 * **Animation States**
-1) Cute animations drawn by jyoshita :D and you can even gain a pet! (work in progress!)
+1) Cute animations drawn by jyoshita :D and you can even gain a pet!
 
 ---
 * **Collectables**	
-1) You can collect coins and it gets stored in the backend! (tb fixed)
-
----
-* **Spikes / Lazers**	
-1) Spikes are triangles, lazers are two cool rectangles in one another that flicker!
-2) When you land on both there is a burst to show you died and a custom death message!
+1) You can collect coins and it gets stored in the backend! Coins are only saved AFTER you beat a level. 
 
 ---
 * **Shop:**
-1) Buy an outfit with your coins or a cute pet to folow you ! (work in progress)
-
----
-* **Pumpkin:**
-1) They are like a toggle switch to show you new hidden paths.
-2) It also pushes you out of the pumpkin, making it seem more like a switch!
+1) Buy a cute pet to folow you ! 
 
 ---
 * **Song Manager:**
@@ -107,13 +88,12 @@ Fight off enemies and try to make it to the end of each level - try not to let y
 
 ---
 * **Levels:**
-1) (to be added!) multiple levels and you can get rating for how well you played!
+1) 3 levels. 
 
 
 
 ## AI USAGE: 
 * Gemini for debugging and learning new stuff!
-* 
 * All the art is done by jyoshita (<3)
 * And the read me is written by jyoshita and justmischief!
 
@@ -159,13 +139,12 @@ Fight off enemies and try to make it to the end of each level - try not to let y
 
 1) Login
 ---
+<img width="377" height="232" alt="Screenshot 2026-11-29 140247" src="https://github.com/user-attachments/assets/2c34e428-991a-464e-8ed7-ec60e55f6b2c" />
 
 
 2) Gameplay
 ---
-
-3) Signup
----
+<img width="1132" height="622" alt="Screenshot 2026-11-29 140439" src="https://github.com/user-attachments/assets/f1b1aa55-3bb1-407d-b9f2-16310b35d93a" />
 
 
 *Made with 💖 by jyoshita and justmischief!*
