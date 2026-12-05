@@ -1,5 +1,4 @@
 # Dungeons
-Dungeons is a game made for Hack Club's Third Space by Jyoshita and justmischief! 
 Its a godot game where you have to collect coins and reach the end of 3 levels in a set time!
 ---
 
